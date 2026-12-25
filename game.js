@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),app=$('app'),pop=$('pop'),music=$('bgm');
-const paths={play:'M7 4L20 12 7 20Z',book:'M12 6Q6 2 2 5V20Q7 17 12 20Q17 17 22 20V5Q17 2 12 6V20',music:'M9 18V5L21 3V16M9 9L21 7M9 18a3.5 2.8 0 1 1 0-.1M21 16a3.5 2.8 0 1 1 0-.1',
+const paths={wallet:'M20 7H5a2 2 0 0 1 0-4h13v4M3 5v13a2 2 0 0 0 2 2h15V7M21 11h-5a2.5 2.5 0 0 0 0 5h5ZM16.5 13.5h.1',play:'M7 4L20 12 7 20Z',book:'M12 6Q6 2 2 5V20Q7 17 12 20Q17 17 22 20V5Q17 2 12 6V20',music:'M9 18V5L21 3V16M9 9L21 7M9 18a3.5 2.8 0 1 1 0-.1M21 16a3.5 2.8 0 1 1 0-.1',
 help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',vol:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',save:'M4 3H17L21 7V21H3V3ZM8 3V9H16V3M7 21V14H17V21',
 star:'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',home:'M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21',people:'M15 20v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 4 0 7M18 14q4 1 4 6',
 piano:'M2 5H22V19H2ZM7 5V13M12 5V13M17 5V13M7 16V19M12 16V19M17 16V19',
@@ -377,7 +377,7 @@ function finish(n){if(!goals()[n].ok||s.mode!=='pick')return;s.mode='end';s.end=
 function portrait(uni){return '<div class="portrait '+lookClasses(s,uni)+'"></div>'}
 function render(){
  if(s.queue.length){let q=s.queue[0];save();
- show('<div class="shell">'+bar('音楽村')+'<div class="scene sheet"><div class="scenePic">'+(Number.isInteger(q.who)&&mentors[q.who]?face(q.who):portrait(s.pending?s.i>=56:s.i>56))+'</div><div class="pad col"><div class="eyebrow">'+(mentors[q.who]?mentors[q.who][0]:'音楽村のひとこま')+'　／　'+money(s.val.c)+'</div><h2>'+esc(q.title)+'</h2><p>'+esc(q.txt)+'</p>'+q.opts.map(([t,d],i)=>btn(esc(t)+(costOk(d)?'':'（残高不足）'),'choose('+i+')',q.opts.length===1?'btn':'line',!costOk(d))).join('')+'</div></div></div>');return}
+ show('<div class="shell">'+bar('音楽村')+'<div class="scene sheet"><div class="scenePic">'+(Number.isInteger(q.who)&&mentors[q.who]?face(q.who):portrait(s.pending?s.i>=56:s.i>56))+'</div><div class="pad col"><div class="sceneMeta"><span class="eyebrow">'+(mentors[q.who]?mentors[q.who][0]:'音楽村のひとこま')+'</span><span class="sceneWallet">'+ic('wallet')+'主人公の所持金 <b>'+money(s.val.c)+'</b></span></div><h2>'+esc(q.title)+'</h2><p>'+esc(q.txt)+'</p>'+q.opts.map(([t,d],i)=>btn(esc(t)+(costOk(d)?'':'（残高不足）'),'choose('+i+')',q.opts.length===1?'btn':'line',!costOk(d))).join('')+'</div></div></div>');return}
  if(s.pending){save();report();return}
  if(s.i>=80&&s.mode==='play')s.mode='pick';save();
  if(s.mode==='pick'){show('<div class="shell">'+bar('30歳の春')+'<div class="sheet"><h2>これから、どんな音楽人生を送る？</h2><p>★ のついた道から一つ選ぼう。</p>'+future(true)+'</div></div>');return}
