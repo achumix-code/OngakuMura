@@ -41,17 +41,47 @@ function home(){s=null;let has=[0,1,2].some(i=>read(i,null));
 show('<div class="cover"><img class="keyart" alt="" src="spring.webp"><div class="tools">'+soundBtn()+icon('遊び方','guide()','help')+'</div>'+Array.from({length:16},(_,i)=>'<i class="petal" style="left:'+((i*29)%110-12)+'%;animation-duration:'+(9+i%6)+'s;animation-delay:-'+(i*1.54)+'s"></i>').join('')+'<div class="brand"><h1>音楽村</h1><p>目指せプロ演奏家！</p></div><div class="homebtns">'+btn(ic('play')+'はじめから','start()','btn')+btn(ic('book')+'つづきから','slots(false)','light',!has)+'</div><div class="homefoot">'+btn(ic('star')+' 思い出帳','album()','row')+btn(ic('save')+' セーブ管理','slots(false)','row')+'</div></div>')}
 function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>２　予定表で試験の準備</b><p>実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。残り体力が少ないと練習の効率も下がるよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
 function album(){let got=read('ends',[]);popup('思い出帳　'+got.length+' / 8',endings.map(([t,h],i)=>'<div class="log"><b>'+(got.includes(i)?'★ ':'◇ ')+t+'</b><br>'+h+(got.includes(i)?'<p>'+endings[i][2]+'</p>':'')+'</div>').join(''))}
-function menu(){popup('メニュー','<div class="col">'+(s?btn('セーブ管理・書き出し','slots(false)'):'')+btn('思い出帳','album()')+btn('遊び方','guide()')+btn('タイトルへ','home()')+'<small>３つの記録はこの端末のブラウザに保存。別端末では書き出した記録を読み込めます。</small></div>')}
+function menu(){popup('メニュー','<div class="col">'+(s?btn('性別・見た目','editLook()')+btn('セーブ管理・書き出し','slots(false)'):'')+btn('思い出帳','album()')+btn('遊び方','guide()')+btn('タイトルへ','home()')+'<small>３つの記録はこの端末のブラウザに保存。別端末では書き出した記録を読み込めます。</small></div>')}
 function start(){let free=[0,1,2].find(i=>!read(i,null));if(free===undefined)slots(true);else make(free)}
 function slots(fresh){let h=[0,1,2].map(i=>{let a=read(i,null);return '<div class="log"><b>記録 '+(i+1)+'　'+(a?esc(a.name)+'・'+esc(a.major):'空き')+'</b><p>'+(a?stamp(a):'')+'</p><div class="row wrap">'+(!fresh&&a?btn('再開','resume('+i+')','btn')+btn('書き出す','download('+i+')'):'')+btn(a?'上書きして新規':'新しく遊ぶ','make('+i+')','line')+'</div></div>'}).join('');
 popup(fresh?'使う記録を選ぶ':'セーブ管理','<p class="muted">'+(durable?'行動や選択のたびに自動保存。':'保存不可。書き出して保管してください。')+'</p>'+h+'<label class="line" style="cursor:pointer;margin-top:12px">記録を読み込む<input type="file" hidden accept=".json" onchange="upload(this)"></label>')}
-function resume(i){s=read(i,null);slot=i;render()}
+function resume(i){
+ s=read(i,null);slot=i;
+ // Earlier versions saved sex separately and left the default tie even after selecting 女性.
+ if(s.sex==='女性'&&!s.lookChosen)s.girl=true;
+ render()
+}
 function download(i){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(read(i,null))],{type:'application/json'}));a.download='ongakumura-'+(i+1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 let imported;
 async function upload(el){try{const file=el.files[0];if(!file)return;if(file.size>500000)throw 0;let a=JSON.parse(await file.text());if(a.format!==1||!inst.includes(a.major)||![0,1,2].includes(a.teacher)||!Number.isInteger(a.i)||a.i<0||a.i>80||!Object.keys(names).every(k=>Number.isFinite(a.val[k]))||typeof a.name!=='string'||(a.summary&&(!Array.isArray(a.summary)||a.summary.some(x=>!x||!x.ds)))||!Array.isArray(a.logs)||(a.pending&&(a.mode!=='play'||a.i>=80||!Number.isInteger(a.pending.logStart)||a.pending.logStart<0||a.pending.logStart>a.logs.length-2||!Object.keys(names).every(k=>Number.isFinite(a.pending.before?.[k]))))||a.logs.some(x=>!x||!x.ds)||!Array.isArray(a.plan)||!a.plan.every(k=>Object.hasOwn(acts,k))||!a.flags||!Array.isArray(a.queue)||!a.queue.every(ev=>Array.isArray(ev.opts)&&ev.opts.every(x=>Array.isArray(x)))||!['play','pick','end'].includes(a.mode)||!Number.isInteger(a.end)||a.end<0||a.end>7)throw 0;imported=a;popup('読み込み先','<div class="col">'+esc(a.name)+'　'+stamp(a)+[0,1,2].map(i=>btn('記録 '+(i+1)+(read(i,null)?' を上書き':' に保存'),'loadHere('+i+')')).join('')+'</div>')}catch{popup('読み込めません','音楽村から書き出した記録を選んでください。')}}
 function loadHere(i){if(read(i,null)&&!confirm('現在の記録を上書きしますか？'))return;write(i,imported);resume(i)}
-function make(i){slot=i;draft={name:'',girl:false,sex:'指定しない',major:inst[0],teacher:0};profileForm()}
-function profileForm(){let a=draft;show('<div class="shell">'+bar('新入生プロフィール')+'<div class="sheet enrol"><div class="preview">'+avatar(a.girl)+'<div style="text-align:center"><div class="ribbon">東京奏楽大学附属高校</div><h2>15歳の春</h2></div></div><div class="form"><div><label for="name">名前</label><input class="input" id="name" maxlength="12" placeholder="例　奏（かなで）" value="'+esc(a.name)+'" oninput="draft.name=this.value"></div><div class="grid"><div><label for="sex">性別</label>'+select('sex',['指定しない','男性','女性'],a.sex,'draft.sex=this.value')+'</div><div><label for="uniform">制服スタイル</label>'+select('uniform',['ネクタイ','リボン'],a.girl?'リボン':'ネクタイ','draft.girl=!!this.selectedIndex;profileForm()')+'</div></div><div><label for="major">専攻</label>'+select('major',inst,a.major,'draft.major=this.value;draft.teacher=this.selectedIndex===1?1:0;profileForm()')+'</div><div><label>最初の師匠を選ぼう</label><small class="muted">専攻を越えて演奏を見てくれる先生だよ。</small></div><div class="col">'+mentors.map((m,i)=>btn(face(i)+'<span>'+m[0]+'　<small>'+m[1]+'</small><small>'+m[2]+'</small></span>','draft.teacher='+i+';profileForm()','line option '+(i===a.teacher?'active':''))).join('')+'</div>'+btn(ic('music')+'入学する','enroll()','btn')+'</div></div></div>')}
+function make(i){s=null;slot=i;draft={name:'',girl:false,sex:'指定しない',major:inst[0],teacher:0};profileForm()}
+const lookPreview=(a,adult=false)=>'<div id="lookPreview" role="img" aria-label="'+(a.girl?'女の子':'男の子')+'の主人公">'+avatar(a.girl,adult)+'</div>';
+function lookFields(a,adult=false){
+ const options=adult?['男の子','女の子']:['ネクタイ','リボン'];
+ return '<div class="grid"><div><label for="sex">性別</label>'+select('sex',['指定しない','男性','女性'],a.sex,'updateLook(true)')+'</div><div><label for="uniform">'+(adult?'見た目':'制服スタイル')+'</label>'+select('uniform',options,options[a.girl?1:0],'updateLook(false)')+'</div></div>'
+}
+let lookDraft;
+function updateLook(fromSex){
+ const editing=pop.open,model=editing?lookDraft:draft;
+ model.sex=$('sex').value;
+ if(fromSex&&model.sex!=='指定しない')$('uniform').selectedIndex=model.sex==='女性'?1:0;
+ model.girl=$('uniform').selectedIndex===1;
+ model.lookChosen=true;
+ $('lookPreview').outerHTML=lookPreview(model,editing&&s.i>=56)
+}
+function editLook(){
+ const adult=s.i>=56;
+ lookDraft={sex:s.sex||'指定しない',girl:!!s.girl};
+ popup('性別・見た目','<div class="col"><div class="stage" style="height:174px;--size:150px">'+lookPreview(lookDraft,adult)+'</div>'+lookFields(lookDraft,adult)+'<small class="muted">この記録の主人公だけに反映されます。予定やステータスは変わりません。</small>'+btn('変更を保存','saveLook()','btn')+'</div>')
+}
+function saveLook(){
+ if(!s||!lookDraft)return;
+ const scroll=window.scrollY;
+ Object.assign(s,lookDraft,{lookChosen:true});lookDraft=null;
+ render();window.scrollTo(0,scroll)
+}
+function profileForm(){let a=draft;show('<div class="shell">'+bar('新入生プロフィール')+'<div class="sheet enrol"><div class="preview">'+lookPreview(a)+'<div style="text-align:center"><div class="ribbon">東京奏楽大学附属高校</div><h2>15歳の春</h2></div></div><div class="form"><div><label for="name">名前</label><input class="input" id="name" maxlength="12" placeholder="例　奏（かなで）" value="'+esc(a.name)+'" oninput="draft.name=this.value"></div>'+lookFields(a)+'<div><label for="major">専攻</label>'+select('major',inst,a.major,'draft.major=this.value;draft.teacher=this.selectedIndex===1?1:0;profileForm()')+'</div><div><label>最初の師匠を選ぼう</label><small class="muted">専攻を越えて演奏を見てくれる先生だよ。</small></div><div class="col">'+mentors.map((m,i)=>btn(face(i)+'<span>'+m[0]+'　<small>'+m[1]+'</small><small>'+m[2]+'</small></span>','draft.teacher='+i+';profileForm()','line option '+(i===a.teacher?'active':''))).join('')+'</div>'+btn(ic('music')+'入学する','enroll()','btn')+'</div></div></div>')}
 function select(id,l,v,fn){return '<select id="'+id+'" class="input" onchange="'+fn+'">'+l.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>'}
 function enroll(){if(read(slot,null)&&!confirm('記録 '+(slot+1)+' を上書きして入学しますか？'))return;
 s={...draft,name:draft.name.trim()||'奏',format:1,i:0,mode:'play',val:Object.fromEntries(Object.keys(names).map(k=>[k,0])),plan:[],queue:[],logs:[],flags:{},end:0};
