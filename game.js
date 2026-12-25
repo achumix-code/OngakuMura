@@ -35,7 +35,12 @@ function show(html){closePop();app.innerHTML=html;window.scrollTo(0,0)}
 function soundBtn(){return icon(music.paused?'音楽を再生':'音楽を止める','sound()',music.paused?'mute':'vol','round sound')}
 async function sound(){music.volume=.33;try{if(music.paused)await music.play();else music.pause()}catch{toast('音楽を再生できませんでした')}document.querySelectorAll('.sound').forEach(x=>x.outerHTML=soundBtn())}
 function bar(txt){return '<div class="bar"><h2>'+txt+'</h2><div class="row">'+soundBtn()+icon('遊び方','guide()','help')+icon('メニュー','menu()','menu')+'</div></div>'}
-const avatar=(girl,uni=false)=>'<div aria-hidden="true" class="avatar sprite '+(girl?'f ':'')+(uni?'uni':'')+'"></div>';
+function lookClasses(a,adult){
+ const female=a.sex==='指定しない'?a.girl:a.sex==='女性';
+ const alternate=!adult&&female!==(a.uniform==='リボン');
+ return (female?'f ':'')+(adult?'uni':alternate?'alternate':'')
+}
+const avatar=(a,adult=false)=>'<div aria-hidden="true" class="avatar sprite '+lookClasses(a,adult)+'"></div>';
 const face=i=>'<span class="mentor m'+i+'"></span>';
 function home(){s=null;let has=[0,1,2].some(i=>read(i,null));
 show('<div class="cover"><img class="keyart" alt="" src="spring.webp"><div class="tools">'+soundBtn()+icon('遊び方','guide()','help')+'</div>'+Array.from({length:16},(_,i)=>'<i class="petal" style="left:'+((i*29)%110-12)+'%;animation-duration:'+(9+i%6)+'s;animation-delay:-'+(i*1.54)+'s"></i>').join('')+'<div class="brand"><h1>音楽村</h1><p>目指せプロ演奏家！</p></div><div class="homebtns">'+btn(ic('play')+'はじめから','start()','btn')+btn(ic('book')+'つづきから','slots(false)','light',!has)+'</div><div class="homefoot">'+btn(ic('star')+' 思い出帳','album()','row')+btn(ic('save')+' セーブ管理','slots(false)','row')+'</div></div>')}
@@ -47,32 +52,36 @@ function slots(fresh){let h=[0,1,2].map(i=>{let a=read(i,null);return '<div clas
 popup(fresh?'使う記録を選ぶ':'セーブ管理','<p class="muted">'+(durable?'行動や選択のたびに自動保存。':'保存不可。書き出して保管してください。')+'</p>'+h+'<label class="line" style="cursor:pointer;margin-top:12px">記録を読み込む<input type="file" hidden accept=".json" onchange="upload(this)"></label>')}
 function resume(i){
  s=read(i,null);slot=i;
- // Earlier versions saved sex separately and left the default tie even after selecting 女性.
- if(s.sex==='女性'&&!s.lookChosen)s.girl=true;
+ // Older saves used the same flag for the uniform and the character.
+ if(!['ネクタイ','リボン'].includes(s.uniform)){
+  s.uniform=s.girl||(s.sex==='女性'&&!s.lookChosen)?'リボン':'ネクタイ';
+ }
+ if(!['男性','女性'].includes(s.sex))s.sex='指定しない';
+ s.girl=s.sex==='指定しない'?!!s.girl:s.sex==='女性';
  render()
 }
 function download(i){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(read(i,null))],{type:'application/json'}));a.download='ongakumura-'+(i+1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 let imported;
 async function upload(el){try{const file=el.files[0];if(!file)return;if(file.size>500000)throw 0;let a=JSON.parse(await file.text());if(a.format!==1||!inst.includes(a.major)||![0,1,2].includes(a.teacher)||!Number.isInteger(a.i)||a.i<0||a.i>80||!Object.keys(names).every(k=>Number.isFinite(a.val[k]))||typeof a.name!=='string'||(a.summary&&(!Array.isArray(a.summary)||a.summary.some(x=>!x||!x.ds)))||!Array.isArray(a.logs)||(a.pending&&(a.mode!=='play'||a.i>=80||!Number.isInteger(a.pending.logStart)||a.pending.logStart<0||a.pending.logStart>a.logs.length-2||!Object.keys(names).every(k=>Number.isFinite(a.pending.before?.[k]))))||a.logs.some(x=>!x||!x.ds)||!Array.isArray(a.plan)||!a.plan.every(k=>Object.hasOwn(acts,k))||!a.flags||!Array.isArray(a.queue)||!a.queue.every(ev=>Array.isArray(ev.opts)&&ev.opts.every(x=>Array.isArray(x)))||!['play','pick','end'].includes(a.mode)||!Number.isInteger(a.end)||a.end<0||a.end>7)throw 0;imported=a;popup('読み込み先','<div class="col">'+esc(a.name)+'　'+stamp(a)+[0,1,2].map(i=>btn('記録 '+(i+1)+(read(i,null)?' を上書き':' に保存'),'loadHere('+i+')')).join('')+'</div>')}catch{popup('読み込めません','音楽村から書き出した記録を選んでください。')}}
 function loadHere(i){if(read(i,null)&&!confirm('現在の記録を上書きしますか？'))return;write(i,imported);resume(i)}
-function make(i){s=null;slot=i;draft={name:'',girl:false,sex:'指定しない',major:inst[0],teacher:0};profileForm()}
-const lookPreview=(a,adult=false)=>'<div id="lookPreview" role="img" aria-label="'+(a.girl?'女の子':'男の子')+'の主人公">'+avatar(a.girl,adult)+'</div>';
+function make(i){s=null;slot=i;draft={name:'',girl:false,sex:'指定しない',uniform:'ネクタイ',major:inst[0],teacher:0};profileForm()}
+const lookPreview=(a,adult=false)=>'<div id="lookPreview" role="img" aria-label="'+(a.girl?'女の子':'男の子')+'の主人公・'+(adult?'私服':a.uniform)+'">'+avatar(a,adult)+'</div>';
 function lookFields(a,adult=false){
- const options=adult?['男の子','女の子']:['ネクタイ','リボン'];
- return '<div class="grid"><div><label for="sex">性別</label>'+select('sex',['指定しない','男性','女性'],a.sex,'updateLook(true)')+'</div><div><label for="uniform">'+(adult?'見た目':'制服スタイル')+'</label>'+select('uniform',options,options[a.girl?1:0],'updateLook(false)')+'</div></div>'
+ const sex='<div><label for="sex">性別</label>'+select('sex',['指定しない','男性','女性'],a.sex,'updateLook()')+'</div>';
+ const uniform='<div><label for="uniform">制服スタイル</label>'+select('uniform',['ネクタイ','リボン'],a.uniform,'updateLook()')+'</div>';
+ return adult?sex:'<div class="grid">'+sex+uniform+'</div>'
 }
 let lookDraft;
-function updateLook(fromSex){
- const editing=pop.open,model=editing?lookDraft:draft;
+function updateLook(){
+ const model=pop.open?lookDraft:draft,adult=pop.open&&s.i>=56;
  model.sex=$('sex').value;
- if(fromSex&&model.sex!=='指定しない')$('uniform').selectedIndex=model.sex==='女性'?1:0;
- model.girl=$('uniform').selectedIndex===1;
- model.lookChosen=true;
- $('lookPreview').outerHTML=lookPreview(model,editing&&s.i>=56)
+ if(model.sex!=='指定しない')model.girl=model.sex==='女性';
+ if(!adult)model.uniform=$('uniform').value;
+ $('lookPreview').outerHTML=lookPreview(model,adult)
 }
 function editLook(){
  const adult=s.i>=56;
- lookDraft={sex:s.sex||'指定しない',girl:!!s.girl};
+ lookDraft={sex:s.sex,girl:s.girl,uniform:s.uniform};
  popup('性別・見た目','<div class="col"><div class="stage" style="height:174px;--size:150px">'+lookPreview(lookDraft,adult)+'</div>'+lookFields(lookDraft,adult)+'<small class="muted">この記録の主人公だけに反映されます。予定やステータスは変わりません。</small>'+btn('変更を保存','saveLook()','btn')+'</div>')
 }
 function saveLook(){
@@ -81,7 +90,38 @@ function saveLook(){
  Object.assign(s,lookDraft,{lookChosen:true});lookDraft=null;
  render();window.scrollTo(0,scroll)
 }
-function profileForm(){let a=draft;show('<div class="shell">'+bar('新入生プロフィール')+'<div class="sheet enrol"><div class="preview">'+lookPreview(a)+'<div style="text-align:center"><div class="ribbon">東京奏楽大学附属高校</div><h2>15歳の春</h2></div></div><div class="form"><div><label for="name">名前</label><input class="input" id="name" maxlength="12" placeholder="例　奏（かなで）" value="'+esc(a.name)+'" oninput="draft.name=this.value"></div>'+lookFields(a)+'<div><label for="major">専攻</label>'+select('major',inst,a.major,'draft.major=this.value;draft.teacher=this.selectedIndex===1?1:0;profileForm()')+'</div><div><label>最初の師匠を選ぼう</label><small class="muted">専攻を越えて演奏を見てくれる先生だよ。</small></div><div class="col">'+mentors.map((m,i)=>btn(face(i)+'<span>'+m[0]+'　<small>'+m[1]+'</small><small>'+m[2]+'</small></span>','draft.teacher='+i+';profileForm()','line option '+(i===a.teacher?'active':''))).join('')+'</div>'+btn(ic('music')+'入学する','enroll()','btn')+'</div></div></div>')}
+// The two illustration sheets share three columns. Their row boundaries differ.
+function majorArt(major){
+ const i=inst.indexOf(major),row=Math.floor(i%9/3);
+ const edges=i<9?[0,418,836,1254]:[0,393,829,1254], y=edges[row];
+ const file=i<9?'winds.webp':'orchestra.webp';
+ return '<svg class="majorArt" aria-hidden="true" viewBox="'+(i%3*418)+' '+y+' 418 '+(edges[row+1]-y)+'" preserveAspectRatio="none"><image href="'+file+'" width="1254" height="1254"/></svg>'
+}
+function mentorHeading(){
+ const {major,teacher}=draft;
+ return '<div class="duo">'+face(teacher)+majorArt(major)+'</div><div><div class="eyebrow">'+major+'専攻</div><h3>師匠を選ぼう</h3><div class="chosen">'+mentors[teacher][0]+' 先生</div></div>'
+}
+function chooseMentor(n){
+ draft.teacher=n;
+ $('mentorHeading').innerHTML=mentorHeading();
+ document.querySelectorAll('#teachers button').forEach((button,i)=>{
+  button.classList.toggle('active',i===n);
+  button.setAttribute('aria-pressed',String(i===n))
+ })
+}
+function changeMajor(major){
+ draft.major=major;
+ chooseMentor(major==='打楽器'?1:0)
+}
+function profileForm(){
+ const a=draft;
+ const choices=mentors.map((m,i)=>btn(face(i)+'<span>'+m[0]+'　<small>'+m[1]+'</small><small>'+m[2]+'</small></span>','chooseMentor('+i+')','line option')).join('');
+ show('<div class="shell">'+bar('新入生プロフィール')+'<div class="sheet enrol"><div class="preview">'+lookPreview(a)+'<div style="text-align:center"><div class="ribbon">東京奏楽大学附属高校</div><h2>15歳の春</h2></div></div><div class="form"><div><label for="name">名前</label><input class="input" id="name" maxlength="12" placeholder="例　奏（かなで）" value="'+esc(a.name)+'" oninput="draft.name=this.value"></div>'+lookFields(a)+
+ '<div><label for="major">専攻</label>'+select('major',inst,a.major,'changeMajor(this.value)')+'</div>'+
+ '<div id="mentorHeading" aria-live="polite" aria-atomic="true"></div><small class="muted">専攻を越えて演奏を見てくれる先生だよ。</small>'+
+ '<div class="col" id="teachers">'+choices+'</div>'+btn(ic('music')+'入学する','enroll()','btn')+'</div></div></div>');
+ chooseMentor(a.teacher)
+}
 function select(id,l,v,fn){return '<select id="'+id+'" class="input" onchange="'+fn+'">'+l.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>'}
 function enroll(){if(read(slot,null)&&!confirm('記録 '+(slot+1)+' を上書きして入学しますか？'))return;
 s={...draft,name:draft.name.trim()||'奏',format:1,i:0,mode:'play',val:Object.fromEntries(Object.keys(names).map(k=>[k,0])),plan:[],queue:[],logs:[],flags:{},end:0};
@@ -206,7 +246,7 @@ function report(){
  const bonus=nextBonus(i),inc=bonus?Math.min(100-v.h,bonus.h):0;
  const bonusText=bonus?'<p class="resultBonus">'+next+'の開始時に所持金 ＋'+money(bonus.c)+(inc?'、体力 ＋'+inc:'')+'</p>':'';
  show('<div class="shell reportShell">'+bar(date(i))+'<section class="sheet report" aria-labelledby="resultTitle">'+
- '<div class="resultHero">'+avatar(s.girl,i>=56)+'<div><h2 id="resultTitle">'+period+'はこうでした！</h2><p>'+rows.slice(0,2).map(x=>esc(x.title)).join(' ＋ ')+'</p></div></div>'+
+ '<div class="resultHero">'+avatar(s,i>=56)+'<div><h2 id="resultTitle">'+period+'はこうでした！</h2><p>'+rows.slice(0,2).map(x=>esc(x.title)).join(' ＋ ')+'</p></div></div>'+
  '<div class="resultBody"><div class="resultStats">'+vals+'</div><div class="resultMoney">'+ic('bag')+'所持金 <b>'+money(v.c)+'</b>'+diff('c')+'</div>'+
  (extra?'<div class="resultExtra">'+extra+'</div>':'')+
  (rows.length>2?'<div class="resultEvents">'+ic('star')+'<span>'+rows.slice(2).map(x=>esc(x.title)).join(' ／ ')+'</span></div>':'')+
@@ -292,7 +332,7 @@ function goals(){
  return {title:endings[i][0],ok:req.every(([k,x])=>n(k)>=x),tip:req.map(([k,x])=>(k==='pass'?'公開審査':lab(k))+' '+n(k)+'/'+x).join('　')||'いつでも選べる道'}})}
 function future(pick=false){return goals().map((g,i)=>'<div class="log"><b>'+(g.ok?'★ ':'◇ ')+g.title+'</b><p class="muted">'+g.tip+'</p>'+(g.ok&&pick?btn('この道へ進む','finish('+i+')','btn'):'')+'</div>').join('')}
 function finish(n){if(!goals()[n].ok||s.mode!=='pick')return;s.mode='end';s.end=n;write('ends',[...new Set([...read('ends',[]),n])]);render()}
-function portrait(uni){return '<div class="portrait '+(s.girl?'f ':'')+(uni?'uni':'')+'"></div>'}
+function portrait(uni){return '<div class="portrait '+lookClasses(s,uni)+'"></div>'}
 function render(){
  if(s.queue.length){let q=s.queue[0];save();
  show('<div class="shell">'+bar('音楽村')+'<div class="scene sheet"><div class="scenePic">'+(Number.isInteger(q.who)&&mentors[q.who]?face(q.who):portrait(s.pending?s.i>=56:s.i>56))+'</div><div class="pad col"><div class="eyebrow">'+(mentors[q.who]?mentors[q.who][0]:'音楽村のひとこま')+'　／　'+money(s.val.c)+'</div><h2>'+esc(q.title)+'</h2><p>'+esc(q.txt)+'</p>'+q.opts.map(([t,d],i)=>btn(esc(t)+(costOk(d)?'':'（残高不足）'),'choose('+i+')',q.opts.length===1?'btn':'line',!costOk(d))).join('')+'</div></div></div>');return}
@@ -336,7 +376,7 @@ function board(reset=true){
  const actions=['practice','lesson','ensemble','piano','study','friends','rest',uni?'offer':'outing','extra'];
  let line=v.h<20?'疲れたな。ちょっと休もう。':s.i===0?'春だ！ 何から始めよう？':s.teacher===1&&s.flags.prep?'宿題、先生に聴いてほしい！':v.v>=90?'今日はすごくいい音がする！':s.i>=72?'次はどんな舞台に立とう？':s.i<11&&v.p<4?'副科の練習も忘れずにね。':['合奏の時間、楽しみだな。','練習室、空いてるかな？','お昼は凪と食べようかな。','あの音、もう一度出したいな。'][s.i%4];
  let slots=[0,1].map(i=>btn('<span><small>'+(s.i<48?['平日','週末'][i]:['前半','後半'][i])+'</small>'+(plan[i]?label(plan[i])+' ×':'＋ 予定を選択')+'</span>',plan[i]?'removePlan('+i+')':"toast('下の行動から選んでね')",'line '+(plan[i]?'filled':''))).join('');
- let html='<div class="shell">'+bar(date(s.i))+'<div class="board"><div class="col"><div class="stage">'+avatar(s.girl,uni)+'<div class="bubble">'+line+'</div><div class="plate">'+esc(s.name)+'　'+s.major+'</div></div><div class="sheet col"><div class="between"><b>'+teacher()+'</b><span class="small">所持金　'+money(v.c)+'</span></div>'+stats(eight)+(s.summary?'<div style="font-size:.83rem" class="between"><b>'+s.summary.map(a=>esc(a.title)).join(' ＋ ')+'</b>'+btn('前回の結果','summaryPop()','smallbutton')+'</div>':'')+'</div>'+nav()+'</div><div class="sheet col task">'+agenda(true)+'<div class="between"><h3>'+period+'の予定</h3><small>行動を２つ選択</small></div><div class="grid plans">'+slots+'</div><div class="acts">'+actions.map(k=>btn(ic(acts[k][2])+label(k)+'<small>'+(k==='piano'?v.p+' / 4 段階':k==='study'?'合計 '+academic()+' 回':acts[k][1])+'</small>',"add('"+k+"')",'act '+(plan.includes(k)?'mark':''),plan.length===2||k==='outing'&&v.c<800)).join('')+'</div>'+(plan.length?'<small class="muted">'+details(plan.at(-1))+'</small>':'')+btn(ic('play')+period+'を始める','advance()','btn',plan.length<2)+(latest?'<div class="log"><div class="between"><b>'+esc(latest.title)+'</b>'+btn('結果を読む','journal()','smallbutton')+'</div>'+esc(latest.desc)+delta(latest.ds)+'</div>':'')+'</div>'+nav()+'</div></div>';
+ let html='<div class="shell">'+bar(date(s.i))+'<div class="board"><div class="col"><div class="stage">'+avatar(s,uni)+'<div class="bubble">'+line+'</div><div class="plate">'+esc(s.name)+'　'+s.major+'</div></div><div class="sheet col"><div class="between"><b>'+teacher()+'</b><span class="small">所持金　'+money(v.c)+'</span></div>'+stats(eight)+(s.summary?'<div style="font-size:.83rem" class="between"><b>'+s.summary.map(a=>esc(a.title)).join(' ＋ ')+'</b>'+btn('前回の結果','summaryPop()','smallbutton')+'</div>':'')+'</div>'+nav()+'</div><div class="sheet col task">'+agenda(true)+'<div class="between"><h3>'+period+'の予定</h3><small>行動を２つ選択</small></div><div class="grid plans">'+slots+'</div><div class="acts">'+actions.map(k=>btn(ic(acts[k][2])+label(k)+'<small>'+(k==='piano'?v.p+' / 4 段階':k==='study'?'合計 '+academic()+' 回':acts[k][1])+'</small>',"add('"+k+"')",'act '+(plan.includes(k)?'mark':''),plan.length===2||k==='outing'&&v.c<800)).join('')+'</div>'+(plan.length?'<small class="muted">'+details(plan.at(-1))+'</small>':'')+btn(ic('play')+period+'を始める','advance()','btn',plan.length<2)+(latest?'<div class="log"><div class="between"><b>'+esc(latest.title)+'</b>'+btn('結果を読む','journal()','smallbutton')+'</div>'+esc(latest.desc)+delta(latest.ds)+'</div>':'')+'</div>'+nav()+'</div></div>';
  if(reset)show(html);else{let top=window.scrollY;app.innerHTML=html;window.scrollTo(0,top)}
 }
 home();
