@@ -88,7 +88,7 @@ const avatar=(a,adult=false)=>'<div aria-hidden="true" class="avatar sprite '+lo
 const face=i=>'<span class="mentor m'+i+'"></span>';
 function home(){s=null;let has=[0,1,2].some(i=>read(i,null));
 show('<div class="cover"><img class="keyart" alt="" src="spring.webp"><div class="tools">'+soundBtn()+icon('遊び方','guide()','help')+'</div>'+Array.from({length:16},(_,i)=>'<i class="petal" style="left:'+((i*29)%110-12)+'%;animation-duration:'+(9+i%6)+'s;animation-delay:-'+(i*1.54)+'s"></i>').join('')+'<div class="brand"><h1>音楽村</h1><p>目指せプロ演奏家！</p></div><div class="homebtns">'+btn(ic('play')+'はじめから','start()','btn')+btn(ic('book')+'つづきから','slots(false)','light',!has)+'</div><div class="homefoot">'+btn(ic('star')+' 思い出帳','album()','row')+btn(ic('save')+' セーブ管理','slots(false)','row')+'</div></div>')}
-function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。小窓の演出はスキップできるよ。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>演奏技術の伸ばし方</b><p>個人練習でもらえる練習経験値は基本4pt。楽典を学ぶ、やる気を80以上に保つ、続けて練習することで、それぞれ1ptずつ加わるよ。レッスンやイベントでも貯まることがあるよ。</p><p>技術が上がるほど次の＋1に必要な経験値も増えるよ。余った分は次に持ち越し。試験で使うのは身についた技術の数値だよ。</p><b>打楽器の本専攻</b><p>スネア専攻もマリンバ専攻も両方の楽器を演奏するよ。個人練習で楽器を選ぼう。両方を練習しておくと、次の実技試験や進級演奏会で＋2点。副ピは別に準備してね。</p><b>２　予定表で試験の準備</b><p>音高１年は３週間前から試験などをお知らせ。ベルを押すと予定表が開くよ。実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。残り体力が少ないと練習の効率も下がるよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。セーブ管理から記録を１つずつ削除できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
+function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。小窓の演出はスキップできるよ。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>演奏技術の伸ばし方</b><p>個人練習でもらえる練習経験値は基本4pt。楽典を学ぶ、やる気を80以上に保つ、続けて練習することで、それぞれ1ptずつ加わるよ。レッスンやイベントでも貯まることがあるよ。</p><p>演奏技術を1上げるのに必要な経験値は、最初は4pt。技術40から5pt、60から8pt、80から14pt、90から20pt。余った分は持ち越せるよ。</p><p>個人練習を始めるときに体力が12〜29だと、まれに調子を崩して演奏技術が1下がるよ。体力が12未満だと保健室で休むよ。</p><b>打楽器の本専攻</b><p>スネア専攻もマリンバ専攻も両方の楽器を演奏するよ。個人練習で楽器を選ぼう。両方を練習しておくと、次の実技試験や進級演奏会で＋2点。副ピは別に準備してね。</p><b>２　予定表で試験の準備</b><p>音高１年は３週間前から試験などをお知らせ。ベルを押すと予定表が開くよ。実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。実技試験や学内選抜は、よほど高い評価のときだけ先生から拍手がもらえるよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。セーブ管理から記録を１つずつ削除できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
 function album(){let got=read('ends',[]);popup('思い出帳　'+got.length+' / 8',endings.map(([t,h],i)=>'<div class="log"><b>'+(got.includes(i)?'★ ':'◇ ')+t+'</b><br>'+h+(got.includes(i)?'<p>'+endings[i][2]+'</p>':'')+'</div>').join(''))}
 function menu(){popup('メニュー','<div class="col">'+(s?btn('性別・見た目','editLook()')+btn('セーブ管理・書き出し','slots(false)'):'')+btn('思い出帳','album()')+btn('遊び方','guide()')+btn('タイトルへ','home()')+'<small>３つの記録はこの端末のブラウザに保存。別端末では書き出した記録を読み込めます。</small></div>')}
 function start(){let free=[0,1,2].find(i=>!read(i,null));if(free===undefined)slots(true);else make(free)}
@@ -257,7 +257,7 @@ const testScore=()=>Math.round(s.val.t*.38+s.val.x*.22+s.val.u*.22+s.val.m*.18-(
 const academic=()=>s.val.a+s.val.l+s.val.k+s.val.y;
 const costOk=ds=>!ds.c||ds.c>=0||s.val.c>=-ds.c;
 // Positive technique rewards are practice XP. Only completed levels count in exams.
-function xpNeeded(level){return level<40?2:level<60?3:level<80?5:level<90?8:12}
+function xpNeeded(level){return level<40?4:level<60?5:level<80?8:level<90?14:20}
 function bankedXP(){
  return Number.isInteger(s.techXP)&&s.techXP>0&&s.techXP<xpNeeded(s.val.t)?s.techXP:0
 }
@@ -285,6 +285,8 @@ function apply(ds){
   if(!Object.hasOwn(names,k)||!Number.isFinite(v))continue;
   if(k==='t'&&v>0){earnTechnique(v,changes);continue}
   const old=s.val[k],n=Math.max(0,Math.min(k==='c'?9999999:k==='p'?4:100,old+v));
+  // Keep partial progress when a drop crosses a level band.
+  if(k==='t'&&n<old)s.techXP=Math.min(bankedXP(),xpNeeded(n)-1);
   s.val[k]=n;if(n!==old)changes[k]=n-old
  }
  return changes
@@ -307,6 +309,17 @@ function examData(i){
   hint+='本専攻の'+s.major+'と課題の'+otherDrum(s.major)+'をそれぞれ個人練習すると＋2点。'
  }
  return {title,goal,score,unit,hint,pairBonus}}
+const applauseScore=90;
+const fatigueLimit=30,slumpChance=0.15;
+function examReaction(i,score){
+ if(i===15||i===39||i===63){
+  if(score>=applauseScore)return '最後の一音が消えた。審査の先生が一人、鉛筆を置いて手を叩いた。やがて、ほかの先生からも拍手が起きた。';
+  if(i===15)return '「はい、結構です」。一礼して試験室を出る。扉が閉まる直前まで、鉛筆の走る音が聞こえた。';
+  if(i===39)return '最後の音を伸ばし切って、一礼した。先生たちは黙って採点用紙に書き込んでいる。';
+  return '審査員が小さくうなずく。「次の方、どうぞ」。廊下に出て、ようやく肩の力が抜けた。'
+ }
+ return '最後の一音が消えるまで客席は静かだった。そのあと、拍手が来た。'
+}
 function run(k){
  let v=s.val,f=s.flags,d={...acts[k][3]},msg='',uni=s.i>=56;
  if(isPractice(k)&&v.h>=12){
@@ -315,6 +328,11 @@ function run(k){
   if(isPractice(f.last)){
    d.t++;d.h-=8;
    msg=isPercussion(s.major)?msg+' 続けて練習したので、腕はくたくた。':'あと一回、が止まらない。くたくただけど、苦手なところをじっくりさらえた。'
+  }
+  // Draw once during play. The pending result and journal retain this outcome on reload.
+  if(v.h<fatigueLimit&&v.t>0&&f.lastSlump!==s.i&&Math.random()<slumpChance){
+   d.t=-1;f.lastSlump=s.i;
+   msg='疲れが残るまま繰り返すうちに、いつもできるところまで力んでしまった。次は休んでから、ゆっくりさらおう。'
   }
   f.prep=true
  }
@@ -360,7 +378,7 @@ function advance(animate=false){
  if(i===55&&ok&&f.route==='海外の音楽院に留学')f.abroad=true;
  if(i===55&&ok&&f.newTeacher!==undefined){s.teacher=f.newTeacher;v.j=15;f.prep=false;}
  if(i===55)txt+=ok?'合格通知が届いた。次の春は、新しい教室だ。':'第一志望には届かなかった。追加募集でもう一度演奏し、音大に進学した。';
- else txt+=ok?'最後の一音が消えるまで客席は静かだった。そのあと、拍手が来た。':'思うように届かなかった。でも、次に練習する場所はわかった。'+hint;
+ else txt+=ok?examReaction(i,score):'思うように届かなかった。でも、次に練習する場所はわかった。'+hint;
  go(title+(ok?'・達成':'・再出発'),txt,ok?{w:1,z:5,m:4,j:4,v:6}:{m:-4,t:3,v:2},s.teacher)
  }}
  story(i);
@@ -399,6 +417,7 @@ function report(){
  show('<div class="shell reportShell">'+bar(date(i))+'<section class="sheet report" aria-labelledby="resultTitle">'+
  '<div class="resultHero">'+avatar(s,i>=56)+'<div><h2 id="resultTitle">'+period+'はこうでした！</h2><p>'+rows.slice(0,2).map(x=>esc(x.title)).join(' ＋ ')+'</p></div></div>'+
  '<div class="resultBody"><div class="resultStats">'+vals+'</div>'+techniqueProgress()+'<div class="resultMoney">'+ic('bag')+'所持金 <b>'+money(v.c)+'</b>'+diff('c')+'</div>'+
+ (rows.some(row=>row.ds.t<0)?'<div class="resultEvents">'+ic('moon')+'<span>疲れがたまったまま練習して、演奏技術が1下がった。次は休養を挟もう。</span></div>':'')+
  (extra?'<div class="resultExtra">'+extra+'</div>':'')+
  (rows.length>2?'<div class="resultEvents">'+ic('star')+'<span>'+rows.slice(2).map(x=>esc(x.title)).join(' ／ ')+'</span></div>':'')+
  '<details><summary>行動ごとの結果を見る</summary>'+detail+'</details>'+bonusText+
@@ -513,7 +532,7 @@ function goalsPop(){popup('進路帳','<p>未来の条件を満たすと★に�
 function calendar(){popup('予定表','<p class="note">'+date(s.i)+'　／　'+lab('p')+' '+s.val.p+' / 4<br>'+course.slice(1).map(k=>lab(k)+' '+s.val[k]).join('　')+'</p>'+agenda())}
 function relations(){popup('人物帳','<div class="col">'+mentors.map((m,i)=>'<div class="row">'+face(i)+'<div><b>'+m[0]+(i===s.teacher?'・師匠':'')+'</b><p>'+m[2]+'</p></div></div>').join('')+stats(['j','r','b','z'])+guestBook()+'</div>')}
 function details(k){
- if(isPractice(k))return (s.val.t>=100?'演奏技術は最高レベル。':'練習経験値は基本4pt。楽典の学習・やる気80以上・連続練習で各＋1pt。')+'体力 −14（連続なら −22）　やる気 −2';
+ if(isPractice(k))return (s.val.t>=100?'演奏技術は最高レベル。':'練習経験値は基本4pt。楽典の学習・やる気80以上・連続練習で各＋1pt。')+'体力 −14（連続なら −22）　やる気 −2。体力12〜29で練習すると、まれに技術 −1。';
  if(k==='study')return '４科目の学習回数を別々に記録';
  if(k==='extra')return '手伝い・演奏会・仕事など';
  if(k==='lesson')return teacher()+'　'+mentors[s.teacher][2];
