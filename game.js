@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),app=$('app'),pop=$('pop'),music=$('bgm');
-const paths={wallet:'M20 7H5a2 2 0 0 1 0-4h13v4M3 5v13a2 2 0 0 0 2 2h15V7M21 11h-5a2.5 2.5 0 0 0 0 5h5ZM16.5 13.5h.1',play:'M7 4L20 12 7 20Z',book:'M12 6Q6 2 2 5V20Q7 17 12 20Q17 17 22 20V5Q17 2 12 6V20',music:'M9 18V5L21 3V16M9 9L21 7M9 18a3.5 2.8 0 1 1 0-.1M21 16a3.5 2.8 0 1 1 0-.1',
+const paths={bell:'M4 17h16l-2-3V9a6 6 0 0 0-12 0v5ZM10 20q2 3 4 0M12 3V2',wallet:'M20 7H5a2 2 0 0 1 0-4h13v4M3 5v13a2 2 0 0 0 2 2h15V7M21 11h-5a2.5 2.5 0 0 0 0 5h5ZM16.5 13.5h.1',play:'M7 4L20 12 7 20Z',book:'M12 6Q6 2 2 5V20Q7 17 12 20Q17 17 22 20V5Q17 2 12 6V20',music:'M9 18V5L21 3V16M9 9L21 7M9 18a3.5 2.8 0 1 1 0-.1M21 16a3.5 2.8 0 1 1 0-.1',
 help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',vol:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',save:'M4 3H17L21 7V21H3V3ZM8 3V9H16V3M7 21V14H17V21',
 star:'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',home:'M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21',people:'M15 20v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 4 0 7M18 14q4 1 4 6',
 piano:'M2 5H22V19H2ZM7 5V13M12 5V13M17 5V13M7 16V19M12 16V19M17 16V19',
@@ -48,11 +48,11 @@ const avatar=(a,adult=false)=>'<div aria-hidden="true" class="avatar sprite '+lo
 const face=i=>'<span class="mentor m'+i+'"></span>';
 function home(){s=null;let has=[0,1,2].some(i=>read(i,null));
 show('<div class="cover"><img class="keyart" alt="" src="spring.webp"><div class="tools">'+soundBtn()+icon('遊び方','guide()','help')+'</div>'+Array.from({length:16},(_,i)=>'<i class="petal" style="left:'+((i*29)%110-12)+'%;animation-duration:'+(9+i%6)+'s;animation-delay:-'+(i*1.54)+'s"></i>').join('')+'<div class="brand"><h1>音楽村</h1><p>目指せプロ演奏家！</p></div><div class="homebtns">'+btn(ic('play')+'はじめから','start()','btn')+btn(ic('book')+'つづきから','slots(false)','light',!has)+'</div><div class="homefoot">'+btn(ic('star')+' 思い出帳','album()','row')+btn(ic('save')+' セーブ管理','slots(false)','row')+'</div></div>')}
-function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>２　予定表で試験の準備</b><p>実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。残り体力が少ないと練習の効率も下がるよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
+function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。小窓の演出はスキップできるよ。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>２　予定表で試験の準備</b><p>音高１年は３週間前から試験などをお知らせ。ベルを押すと予定表が開くよ。実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。残り体力が少ないと練習の効率も下がるよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。セーブ管理から記録を１つずつ削除できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
 function album(){let got=read('ends',[]);popup('思い出帳　'+got.length+' / 8',endings.map(([t,h],i)=>'<div class="log"><b>'+(got.includes(i)?'★ ':'◇ ')+t+'</b><br>'+h+(got.includes(i)?'<p>'+endings[i][2]+'</p>':'')+'</div>').join(''))}
 function menu(){popup('メニュー','<div class="col">'+(s?btn('性別・見た目','editLook()')+btn('セーブ管理・書き出し','slots(false)'):'')+btn('思い出帳','album()')+btn('遊び方','guide()')+btn('タイトルへ','home()')+'<small>３つの記録はこの端末のブラウザに保存。別端末では書き出した記録を読み込めます。</small></div>')}
 function start(){let free=[0,1,2].find(i=>!read(i,null));if(free===undefined)slots(true);else make(free)}
-function slots(fresh){let h=[0,1,2].map(i=>{let a=read(i,null);return '<div class="log"><b>記録 '+(i+1)+'　'+(a?esc(a.name)+'・'+esc(a.major):'空き')+'</b><p>'+(a?stamp(a):'')+'</p><div class="row wrap">'+(!fresh&&a?btn('再開','resume('+i+')','btn')+btn('書き出す','download('+i+')'):'')+btn(a?'上書きして新規':'新しく遊ぶ','make('+i+')','line')+'</div></div>'}).join('');
+function slots(fresh){eraseTarget=null;let h=[0,1,2].map(i=>{let a=read(i,null);return '<div class="log"><b>記録 '+(i+1)+'　'+(a?esc(a.name)+'・'+esc(a.major):'空き')+'</b><p>'+(a?stamp(a):'')+'</p><div class="row wrap">'+(!fresh&&a?btn('再開','resume('+i+')','btn')+btn('書き出す','download('+i+')'):'')+btn(a?'上書きして新規':'新しく遊ぶ','make('+i+')','line')+(a?btn('削除','askErase('+i+','+!!fresh+')','eraseLink'):'')+'</div></div>'}).join('');
 popup(fresh?'使う記録を選ぶ':'セーブ管理','<p class="muted">'+(durable?'行動や選択のたびに自動保存。':'保存不可。書き出して保管してください。')+'</p>'+h+'<label class="line" style="cursor:pointer;margin-top:12px">記録を読み込む<input type="file" hidden accept=".json" onchange="upload(this)"></label>')}
 function resume(i){
  s=read(i,null);slot=i;
@@ -206,7 +206,7 @@ function log(title,desc,ds={}){s.logs.unshift({date:date(Math.min(79,s.i)),title
 function event(title,txt,opts,who=-1){s.queue.push({title,txt,opts,who,turn:s.i})}
 const go=(title,txt,ds={},who=-1)=>event(title,txt,[['次へ',ds]],who);
 const exams={10:['副科試験',4],11:['音楽科目の小テスト',3],15:['夏の実技試験',42],26:['文化祭のステージ',50],34:['冬の副科試験',4],35:['音楽科目の期末試験',7],39:['冬の実技試験',56],47:['進級演奏会',60],55:['進学試験',65],63:['学内選抜',69],71:['卒業演奏会',73]};
-const dates={2:'新入生歓迎演奏会',5:'専攻別の課題',8:'練習室の争奪戦',13:'師匠の講評',17:'夏の講習会',21:'特待生の発表',24:'文化祭の準備',29:'先輩からの誘い',32:'冬の演奏会',37:'追加レッスン',42:'春の合同演奏会',48:'新しい後輩',52:'進路面談',54:'受験前の相談',56:'大学生活の始まり',57:'夏の演奏会',58:'打ち上げ',59:'冬の代役',62:'秋の演奏会',66:'後輩の相談',68:'卒業後の進路',72:'初めての春',75:'仲間からの電話',79:'30歳の春へ'};
+const dates={2:'新入生歓迎演奏会',5:'専攻別の課題',8:'練習室の争奪戦',13:'師匠の講評',17:'夏の講習会',21:'特待生の発表',24:'文化祭の準備',29:'先輩からの誘い',32:'冬の演奏会',37:'追加レッスン',42:'春の合同演奏会',48:'新しい後輩',50:'門下の演奏会',52:'進路面談',54:'受験前の相談',56:'大学生活の始まり',57:'夏の演奏会',58:'打ち上げ',59:'冬の代役',62:'秋の演奏会',66:'後輩の相談',68:'卒業後の進路',72:'初めての春',75:'仲間からの電話',79:'30歳の春へ'};
 function examData(i){
  let [title,goal]=exams[i],v=s.val;let score=testScore(),unit='点',hint='技術・表現力・音楽性・メンタルを磨こう。体力20未満で15点減点。';
  if(i===10||i===34){score=v.p;unit='段階';title=lab('p')+'試験';hint='練習１回で１段階。前日までに４回練習しよう。'}
@@ -234,12 +234,13 @@ function run(k){
  if(!costOk(d)){d={m:3,h:6};msg='残高が足りず、無料の学内公演を見学した。'}
  f.last=k;log(label(k),msg,apply(d))
 }
-function advance(){
+function advance(animate=false){
  if(s.mode!=='play'||s.plan.length!==2||s.queue.length||s.pending)return;
  clearTimeout(timer);$('toast').textContent='';
  s.pending={before:{...s.val},logStart:s.logs.length};
  let v=s.val,i=s.i,f=s.flags;
- for(const k of s.plan)run(k);
+ const actions=s.plan.slice();
+ for(const k of actions)run(k);
  s.plan=[];
  s.summary=s.logs.slice(0,2).reverse();
  if(exams[i]){
@@ -257,7 +258,9 @@ function advance(){
  go(title+(ok?'・達成':'・再出発'),txt,ok?{w:1,z:5,m:4,j:4,v:6}:{m:-4,t:3,v:2},s.teacher)
  }}
  story(i);
- render()
+ if(animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  save();playWeek(actions)
+ }else render()
 }
 // Only OK moves the calendar. Keep the pre-action snapshot until then, including through event choices and reloads.
 function nextBonus(i){
@@ -321,7 +324,7 @@ function story(i){
  switch(i){
  case 2:duo('ようこそ、音楽村へ','先輩の湊が舞台袖から手を振る。「譜面台、あと３本だけお願い！」','一緒に運ぶ',{r:12,e:5,n:4,h:-6},'同期の凪と客席で聴く',{b:8,x:4});break;
  case 5:duo(task[0],task[1],task[2],{t:5,m:2},task[3],{n:4,r:6,u:3});break;
- case 8:duo('ピアノ室、あと１コマ','廊下の予約表に空きがひとつ。来週の課題もまだ途中だ。',lab('p')+'をさらう',{p:1,h:-3},'凪に譲って譜読み',{b:6,e:6,l:1});break;
+ case 8:duo('ピアノ室、あと１コマ','「あ、狙ってたの同じ時間？」凪と同時に予約表に手を伸ばした。空きはあとひとつ。',lab('p')+'をさらう',{p:1,h:-3},'凪に譲って譜読み',{b:6,e:6,l:1});break;
  case 13:duo('放課後の相談',teacher()+'「'+mentors[who][3]+'」','苦手なところを正直に話す',{j:6,e:4,t:2},'自分の解釈を試す',{x:4,v:4},who);break;
  case 17:duo('夏の講習会','駅前のホールで公開レッスンが開かれる。','受講する（2,000円）',{c:-2000,u:5,j:5,x:4},'無料の聴講席へ',{u:2,m:4});break;
  case 19:go('卵焼きが一つ多い','「はい、お弁当。今日、聴きに行くね」母はそう言って、いつもの包みを渡した。',{h:15,v:8});break;
@@ -332,13 +335,13 @@ function story(i){
  case 37:if(v.j>=25)go('師匠からの一言',['「今の、君にしか出せない音だね」','「……いいね。ちゃんと聴こえたよ」','「あ、気づいたね。ずいぶん遠くまで聴こえるようになった」'][who],{v:24,m:8},who);else go('空き教室で','自分の演奏を録音して気づいた。最初の一音に力が入りすぎている。',{t:4,u:3});break;
  case 42:duo('春の合同演奏会','湊が引退する。最後に、いっしょに何をしよう？','ふたりで演奏する',{g:1,r:8,u:4},'思い出の写真をまとめる',{r:5,b:7,o:1});break;
  case 47:go('進級おめでとう！','春から２年生。これからは季節ごとに、取り組みたいことを２つずつ決める。３年の春は進路面談だ。',{h:40});break;
- case 48:duo('はじめての後輩','新入生の澪が譜面を抱えて立っている。','譜読みを教える',{d:1,n:4,e:6},'一緒に音を出す',{g:1,u:4,n:3});break;
+ case 48:duo('はじめての後輩','「先輩、ここ、どう数えてますか？」新入生の澪が差し出した譜面は、鉛筆の書き込みでびっしりだ。','譜読みを教える',{d:1,n:4,e:6},'一緒に音を出す',{g:1,u:4,n:3});break;
  case 50:duo('門下の演奏会','先生の推薦枠と、誰でも応募できる枠がある。','推薦を相談',{j:6,n:3},'匿名の録音審査へ',{t:5,e:5});break;
  case 52:event('高３の春、進路面談','「大学でも私のところで続けるつもりかな？」廊下の向こうで、凪の音がする。',[['内部進学・同じ門下',{j:10,m:6},'stay'],['内部進学・門下を替える',{n:8},'change'],['外部受験を相談する',{e:8},'external'],['先に外部の体験レッスンへ',{t:5},'secret'],['留学に挑戦（8,000円）',{c:-8000,x:8,u:5},'abroad'],['一般大学を受験',{m:8},'general']],who);break;
  case 54:if(f.secret)duo('音楽村に秘密はない','「昨日、あいつから電話が来たよ。学生時代の室内楽仲間でね」','学びたいことを打ち明ける',{e:7,j:4},'話題を変える',{j:-12,m:-5},who);else if(f.general)go('願書の締切','凪から連絡が来た。「どこに行っても、うちの演奏会には出てよね」',{b:9,m:5});else go('願書の締切',f.external?'「先方とは昔からの仲間でね。この曲を持っていくといい」':'「どこにいても、君が磨いてきた音は君のものだよ」',{j:5,v:8},who);break;
  case 56:go('私服で迎えた、春',f.route+'。学食の前で湊に会った。「今度、仕事を手伝ってみない？」指導、研究、アルバイトも活動に追加された。',{h:28,n:7});break;
- case 57:duo('学外のステージ','同期の凪が室内楽を企画している。','一緒に演奏する',{g:2,b:9},'裏方と広報を引き受ける',{o:2,e:5,z:6});break;
- case 58:event('打ち上げのすみっこ','隣に座ったのは、憧れの演奏家。「今日、最後まで片付けてた子だよね？」',[['練習の悩みを相談する',{n:10,u:5},'call'],['一緒に舞台の話で盛り上がる',{n:12,m:4},'call'],['明日のために先に帰る',{h:22,t:4}]]);break;
+ case 57:duo('学外のステージ','「高校のピアノ室、覚えてる？今度は一緒に舞台、どう？」凪が室内楽を企画している。','一緒に演奏する',{g:2,b:9},'裏方と広報を引き受ける',{o:2,e:5,z:6});break;
+ case 58:event('打ち上げのすみっこ','隣に座ったのは、憧れの演奏家、橘 環。「今日、最後まで片付けてた子だよね？」',[['練習の悩みを相談する',{n:10,u:5},'call'],['一緒に舞台の話で盛り上がる',{n:12,m:4},'call'],['明日のために先に帰る',{h:22,t:4}]]);break;
  case 59:if(f.call||v.j>=40||v.r>=30){let ok=testScore()+Math.min(v.a+v.l,8)>=68;event('冬の代役', (f.call?'「この前の君、来週空いてる？」打ち上げで隣だった演奏家だ。':'「君を推薦しておいたよ」紹介の電話が来た。')+'譜面を開く。難しい。',[['引き受ける',{},ok?'winwork':'losework'],['早めに辞退して仲間を紹介',{e:8,b:7}]])}else go('電話が鳴らない','紹介の仕事がなくても公開審査は受けられる。匿名で参加できる募集を見つけた。',{m:6});break;
  case 61:duo('駅までの遠回り','凪「今日、一緒に帰らない？」','ちょっとだけ遠回りする',{love:1,m:8,b:4},'仲間を誘ってごはんへ',{b:8,n:4});break;
  case 62:event('秋の演奏会・誰の紹介？','「どこの門下？」受付でそう聞かれた。隣の掲示板には、名前を伏せて演奏を審査する公募もある。',[['師匠に推薦をお願いする',v.j>=40?{w:1,n:8,j:4}:{j:6,m:-2}],['自分で応募し、共演者との約束を守る',{e:6,h:-6},'openstage'],['今回は客席で聴く',{x:5,v:5}]]);break;
@@ -376,8 +379,8 @@ function future(pick=false){return goals().map((g,i)=>'<div class="log"><b>'+(g.
 function finish(n){if(!goals()[n].ok||s.mode!=='pick')return;s.mode='end';s.end=n;write('ends',[...new Set([...read('ends',[]),n])]);render()}
 function portrait(uni){return '<div class="portrait '+lookClasses(s,uni)+'"></div>'}
 function render(){
- if(s.queue.length){let q=s.queue[0];save();
- show('<div class="shell">'+bar('音楽村')+'<div class="scene sheet"><div class="scenePic">'+(Number.isInteger(q.who)&&mentors[q.who]?face(q.who):portrait(s.pending?s.i>=56:s.i>56))+'</div><div class="pad col"><div class="sceneMeta"><span class="eyebrow">'+(mentors[q.who]?mentors[q.who][0]:'音楽村のひとこま')+'</span><span class="sceneWallet">'+ic('wallet')+'主人公の所持金 <b>'+money(s.val.c)+'</b></span></div><h2>'+esc(q.title)+'</h2><p>'+esc(q.txt)+'</p>'+q.opts.map(([t,d],i)=>btn(esc(t)+(costOk(d)?'':'（残高不足）'),'choose('+i+')',q.opts.length===1?'btn':'line',!costOk(d))).join('')+'</div></div></div>');return}
+ if(s.queue.length){let q=s.queue[0],guest=guestFor(q);save();
+ show('<div class="shell">'+bar('音楽村')+'<div class="scene sheet encounter"><div class="scenePic"><div class="flourish" aria-hidden="true"><i>✦</i><i>♪</i><i>✧</i><i>♫</i></div>'+(guest?guestArt(guest,(q.turn??s.i)>=56):Number.isInteger(q.who)&&mentors[q.who]?face(q.who):portrait(s.pending?s.i>=56:s.i>56))+'</div><div class="pad col"><div class="sceneMeta"><span class="eyebrow">'+(guest?guests[guest][0]:mentors[q.who]?mentors[q.who][0]:'音楽村のひとこま')+'</span><span class="sceneWallet">'+ic('wallet')+'主人公の所持金 <b>'+money(s.val.c)+'</b></span></div><h2>'+esc(q.title)+'</h2><p>'+esc(q.txt)+'</p>'+q.opts.map(([t,d],i)=>btn(esc(t)+(costOk(d)?'':'（残高不足）'),'choose('+i+')',q.opts.length===1?'btn':'line',!costOk(d))).join('')+'</div></div></div>');return}
  if(s.pending){save();report();return}
  if(s.i>=80&&s.mode==='play')s.mode='pick';save();
  if(s.mode==='pick'){show('<div class="shell">'+bar('30歳の春')+'<div class="sheet"><h2>これから、どんな音楽人生を送る？</h2><p>★ のついた道から一つ選ぼう。</p>'+future(true)+'</div></div>');return}
@@ -397,7 +400,7 @@ function summaryPop(){popup('前回の練習記録',s.summary.map(o=>'<div class
 function journal(){popup('音楽日誌',s.logs.map(o=>'<div class="log"><small>'+esc(o.date)+'</small><br><b>'+esc(o.title)+'</b>　'+esc(o.desc)+delta(o.ds)+'</div>').join('')||'最初の一歩を踏み出そう。')}
 function goalsPop(){popup('進路帳','<p>未来の条件を満たすと★に変わるよ。最後は自分で選べる。</p>'+future())}
 function calendar(){popup('予定表','<p class="note">'+date(s.i)+'　／　'+lab('p')+' '+s.val.p+' / 4<br>'+course.slice(1).map(k=>lab(k)+' '+s.val[k]).join('　')+'</p>'+agenda())}
-function relations(){popup('人物帳','<div class="col">'+mentors.map((m,i)=>'<div class="row">'+face(i)+'<div><b>'+m[0]+(i===s.teacher?'・師匠':'')+'</b><p>'+m[2]+'</p></div></div>').join('')+stats(['j','r','b','z'])+'<p>先輩・湊　手伝いを覚えていて、後日仕事を紹介してくれることも。</p><p>同期・凪　同じ舞台を目指す仲間であり、ライバル。</p><p>後輩・澪　教える楽しさを教えてくれる。</p></div>')}
+function relations(){popup('人物帳','<div class="col">'+mentors.map((m,i)=>'<div class="row">'+face(i)+'<div><b>'+m[0]+(i===s.teacher?'・師匠':'')+'</b><p>'+m[2]+'</p></div></div>').join('')+stats(['j','r','b','z'])+guestBook()+'</div>')}
 function details(k){
  if(k==='study')return '４科目の学習回数を別々に記録';
  if(k==='extra')return '手伝い・演奏会・仕事など';
@@ -418,7 +421,101 @@ function board(reset=true){
  const actions=['practice','lesson','ensemble','piano','study','friends','rest',uni?'offer':'outing','extra'];
  let line=v.h<20?'疲れたな。ちょっと休もう。':s.i===0?'春だ！ 何から始めよう？':s.teacher===1&&s.flags.prep?'宿題、先生に聴いてほしい！':v.v>=90?'今日はすごくいい音がする！':s.i>=72?'次はどんな舞台に立とう？':s.i<11&&v.p<4?'副科の練習も忘れずにね。':['合奏の時間、楽しみだな。','練習室、空いてるかな？','お昼は凪と食べようかな。','あの音、もう一度出したいな。'][s.i%4];
  let slots=[0,1].map(i=>btn('<span><small>'+(s.i<48?['平日','週末'][i]:['前半','後半'][i])+'</small>'+(plan[i]?label(plan[i])+' ×':'＋ 予定を選択')+'</span>',plan[i]?'removePlan('+i+')':"toast('下の行動から選んでね')",'line '+(plan[i]?'filled':''))).join('');
- let html='<div class="shell">'+bar(date(s.i))+'<div class="board"><div class="col"><div class="stage">'+avatar(s,uni)+'<div class="bubble">'+line+'</div><div class="plate">'+esc(s.name)+'　'+s.major+'</div></div><div class="sheet col"><div class="between"><b>'+teacher()+'</b><span class="small">所持金　'+money(v.c)+'</span></div>'+stats(eight)+(s.summary?'<div style="font-size:.83rem" class="between"><b>'+s.summary.map(a=>esc(a.title)).join(' ＋ ')+'</b>'+btn('前回の結果','summaryPop()','smallbutton')+'</div>':'')+'</div>'+nav()+'</div><div class="sheet col task">'+agenda(true)+'<div class="between"><h3>'+period+'の予定</h3><small>行動を２つ選択</small></div><div class="grid plans">'+slots+'</div><div class="acts">'+actions.map(k=>btn(ic(acts[k][2])+label(k)+'<small>'+(k==='piano'?v.p+' / 4 段階':k==='study'?'合計 '+academic()+' 回':acts[k][1])+'</small>',"add('"+k+"')",'act '+(plan.includes(k)?'mark':''),plan.length===2||k==='outing'&&v.c<800)).join('')+'</div>'+(plan.length?'<small class="muted">'+details(plan.at(-1))+'</small>':'')+btn(ic('play')+period+'を始める','advance()','btn',plan.length<2)+(latest?'<div class="log"><div class="between"><b>'+esc(latest.title)+'</b>'+btn('結果を読む','journal()','smallbutton')+'</div>'+esc(latest.desc)+delta(latest.ds)+'</div>':'')+'</div>'+nav()+'</div></div>';
+ let html='<div class="shell">'+bar(date(s.i))+'<div class="board"><div class="col">'+notices()+'<div class="stage">'+avatar(s,uni)+'<div class="bubble">'+line+'</div><div class="plate">'+esc(s.name)+'　'+s.major+'</div></div><div class="sheet col"><div class="between"><b>'+teacher()+'</b><span class="small">所持金　'+money(v.c)+'</span></div>'+stats(eight)+(s.summary?'<div style="font-size:.83rem" class="between"><b>'+s.summary.map(a=>esc(a.title)).join(' ＋ ')+'</b>'+btn('前回の結果','summaryPop()','smallbutton')+'</div>':'')+'</div>'+nav()+'</div><div class="sheet col task">'+agenda(true)+'<div class="between"><h3>'+period+'の予定</h3><small>行動を２つ選択</small></div><div class="grid plans">'+slots+'</div><div class="acts">'+actions.map(k=>btn(ic(acts[k][2])+label(k)+'<small>'+(k==='piano'?v.p+' / 4 段階':k==='study'?'合計 '+academic()+' 回':acts[k][1])+'</small>',"add('"+k+"')",'act '+(plan.includes(k)?'mark':''),plan.length===2||k==='outing'&&v.c<800)).join('')+'</div>'+(plan.length?'<small class="muted">'+details(plan.at(-1))+'</small>':'')+btn(ic('play')+period+'を始める','advance(true)','btn',plan.length<2)+(latest?'<div class="log"><div class="between"><b>'+esc(latest.title)+'</b>'+btn('結果を読む','journal()','smallbutton')+'</div>'+esc(latest.desc)+delta(latest.ds)+'</div>':'')+'</div>'+nav()+'</div></div>';
  if(reset)show(html);else{let top=window.scrollY;app.innerHTML=html;window.scrollTo(0,top)}
 }
+// Keep cast assignments independent of the save format, including events saved in v7.
+const guests={
+ minato:['湊','先輩','舞台袖でいつも走り回っている。忙しいときに手を貸してくれた人のことは、何年たっても忘れない。',0],
+ nagi:['凪','同期・ライバル','朝一番の練習室の常連。負けず嫌いだけど、いい演奏を聴くと真っ先に拍手する。',1],
+ mio:['澪','後輩','譜面いっぱいに鉛筆でメモする努力家。「どうして？」と聞かれて、こちらが教わることも。',2],
+ tamaki:['橘 環','演奏家','いくつもの舞台を掛け持ちする人気奏者。打ち上げでは、舞台裏で働く人にも必ず声をかける。',3],
+ mom:['お母さん','','',3]
+};
+const castByScene=new Map([
+ ['ようこそ、音楽村へ','minato'],['先輩からの誘い','minato'],['春の合同演奏会','minato'],['私服で迎えた、春','minato'],
+ ['ピアノ室、あと１コマ','nagi'],['特待生に選ばれたのは','nagi'],['学外のステージ','nagi'],['駅までの遠回り','nagi'],
+ ['はじめての後輩','mio'],['教える側に立つ','mio'],['打ち上げのすみっこ','tamaki'],['卵焼きが一つ多い','mom']
+]);
+function guestFor(q){
+ if(q.title==='願書の締切'&&q.txt.includes('凪'))return 'nagi';
+ if(q.title==='久しぶりの声'&&q.txt.includes('湊'))return 'minato';
+ if(q.title==='冬の代役'&&s.flags.call)return 'tamaki';
+ return castByScene.get(q.title)
+}
+function guestArt(id,adult){
+ const campus=id==='tamaki'||(id!=='mom'&&adult);
+ return '<div class="portrait guest '+(campus?'campus':'school')+' tile'+guests[id][3]+'" aria-hidden="true"></div>'
+}
+function guestBook(){
+ return ['minato','nagi','mio','tamaki'].map(id=>{
+ const [name,role,bio]=guests[id];
+ return '<div class="row friend"><div class="cameo">'+guestArt(id,s.i>=56)+'</div><div><b>'+name+'</b>　<small>'+role+'</small><p>'+bio+'</p></div></div>'
+ }).join('')
+}
+function notices(){
+ const soon=[];
+ for(let d=0;d<=3;d++){
+  const i=s.i+d;
+  if(!exams[i]&&!dates[i])continue;
+  const when=i<48?['今週','来週','2週間後','3週間後'][d]:
+   i<72&&s.i>=48?['今季','次の季節',date(i),date(i)][d]:
+   s.i>=72?['今年','来年','2年後','3年後'][d]:date(i);
+  const title=exams[i]?examData(i).title:dates[i];
+  soon.push({i,line:when+'は'+title+'だよ！'})
+ }
+ if(!soon.length)return '';
+ const important=soon.find(a=>exams[a.i])||soon[0];
+ const more=soon.filter(a=>a!==important).map(a=>'<small>'+a.line+'</small>').join('');
+ return btn(ic('bell')+'<span>'+important.line+more+'</span><span aria-hidden="true">›</span>','calendar()','notice')
+}
+let weekAnimation=null;
+function playWeek(plan){
+ const ms=1280;
+ const state=weekAnimation={};
+ const times=s.i<48?['平日','週末']:['前半','後半'];
+ pop.innerHTML='<div class="movie"><div class="between"><b>'+date(s.i)+'</b>'+btn('スキップ','finishWeek()','skip')+'</div><div id="actionStage"></div><div class="grid">'+plan.map((k,j)=>'<div id="step'+j+'" class="step"><small>'+times[j]+'</small>'+label(k)+'</div>').join('')+'</div></div>';
+ pop.oncancel=e=>{e.preventDefault();finishWeek()};
+ function step(j){
+  if(state!==weekAnimation)return;
+  if(j===2)return finishWeek();
+  const k=plan[j],rest=k==='rest',study=['l','k','y','research','teach'].includes(k);
+  const signs=rest?['Z','z','z']:study?['✦','✎','✧']:k==='friends'?['♥','✦','♥']:['♪','♫','♩'];
+  const prop=k==='practice'?majorArt(s.major):ic(acts[k][2]);
+  $('step0').className='step '+(j?'done':'current');
+  $('step1').className='step '+(j?'current':'');
+  $('actionStage').innerHTML='<div class="actionRoom '+(rest?'night':study?'reading':'beat')+'"><div class="actionTitle" role="status">'+times[j]+'　'+label(k)+'</div>'+avatar(s,s.i>=56)+'<div class="prop">'+prop+'</div><div class="accents" aria-hidden="true">'+signs.map(x=>'<i>'+x+'</i>').join('')+'</div><div class="meter" style="animation-duration:'+ms+'ms"></div></div>';
+  state.timer=setTimeout(()=>step(j+1),ms)
+ }
+ step(0);pop.showModal();pop.scrollTop=0
+}
+function finishWeek(){
+ if(!weekAnimation)return;
+ clearTimeout(weekAnimation.timer);weekAnimation=null;pop.oncancel=null;
+ closePop();render()
+}
+let eraseTarget=null;
+function askErase(i,fresh){
+ const a=read(i,null);if(!a||![0,1,2].includes(i))return;
+ eraseTarget={i,fresh,snapshot:JSON.stringify(a)};
+ popup('この記録を削除する？','<div class="col"><div class="note"><b>記録 '+(i+1)+'　'+esc(a.name)+'・'+esc(a.major)+'</b><br>'+esc(stamp(a))+'</div><p>削除すると元に戻せません。ほかの記録と思い出帳は残ります。'+(s&&i===slot?'プレイ中の記録なので、削除後はタイトルに戻ります。':'')+'</p>'+btn('キャンセル','slots('+fresh+')','btn')+btn('この記録を削除','eraseSlot()','eraseNow')+'</div>');
+ pop.querySelector('.btn')?.focus()
+}
+function eraseSlot(){
+ if(!eraseTarget)return;
+ const {i,fresh,snapshot}=eraseTarget;eraseTarget=null;
+ try{
+  const now=localStorage.getItem(key+i);
+  if((now??JSON.stringify(mem[i]))!==snapshot){
+   popup('記録が変わりました','<p>削除を中止しました。もう一度記録を確認してください。</p>'+btn('セーブ管理へ','slots(false)','btn'));return
+  }
+  localStorage.removeItem(key+i);delete mem[i]
+ }catch{
+  popup('削除できませんでした','<p>ブラウザの保存設定を確認してください。</p>'+btn('セーブ管理へ','slots(false)','btn'));return
+ }
+ if(s&&slot===i)home();
+ else{if(!s&&app.querySelector('.cover'))home();slots(fresh)}
+ toast('記録 '+(i+1)+' を削除しました')
+}
+
 home();
