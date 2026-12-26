@@ -88,7 +88,7 @@ const avatar=(a,adult=false)=>'<div aria-hidden="true" class="avatar sprite '+lo
 const face=i=>'<span class="mentor m'+i+'"></span>';
 function home(){s=null;let has=[0,1,2].some(i=>read(i,null));
 show('<div class="cover"><img class="keyart" alt="" src="spring.webp"><div class="tools">'+soundBtn()+icon('遊び方','guide()','help')+'</div>'+Array.from({length:16},(_,i)=>'<i class="petal" style="left:'+((i*29)%110-12)+'%;animation-duration:'+(9+i%6)+'s;animation-delay:-'+(i*1.54)+'s"></i>').join('')+'<div class="brand"><h1>音楽村</h1><p>目指せプロ演奏家！</p></div><div class="homebtns">'+btn(ic('play')+'はじめから','start()','btn')+btn(ic('book')+'つづきから','slots(false)','light',!has)+'</div><div class="homefoot">'+btn(ic('star')+' 思い出帳','album()','row')+btn(ic('save')+' セーブ管理','slots(false)','row')+'</div></div>')}
-function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。小窓の演出はスキップできるよ。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>演奏技術の伸ばし方</b><p>個人練習でもらえる練習経験値は基本4pt。楽典を学ぶ、やる気を80以上に保つ、続けて練習することで、それぞれ1ptずつ加わるよ。レッスンやイベントでも貯まることがあるよ。</p><p>演奏技術を1上げるのに必要な経験値は、最初は4pt。技術40から5pt、60から8pt、80から14pt、90から20pt。余った分は持ち越せるよ。</p><p>個人練習を始めるときに体力が12〜29だと、まれに調子を崩して演奏技術が1下がるよ。体力が12未満だと保健室で休むよ。</p><b>打楽器の本専攻</b><p>スネア専攻もマリンバ専攻も両方の楽器を演奏するよ。個人練習で楽器を選ぼう。両方を練習しておくと、次の実技試験や進級演奏会で＋2点。副ピは別に準備してね。</p><b>２　予定表で試験の準備</b><p>音高１年は３週間前から試験などをお知らせ。ベルを押すと予定表が開くよ。実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。実技試験や学内選抜は、よほど高い評価のときだけ先生から拍手がもらえるよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。セーブ管理から記録を１つずつ削除できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
+function guide(){popup('遊び方','<div class="col"><b>１　今の予定を２つ選ぼう</b><p>先に選んだ行動から順に実行。選んだ枠をタップすると取り消せるよ。同じ行動を２回選んでもOK。小窓の演出はスキップできるよ。結果画面でステータスの増減を見て、OKを押すと次に進むよ。</p><b>演奏技術の伸ばし方</b><p>個人練習でもらえる練習経験値は基本4pt。楽典を学ぶ、やる気を80以上に保つ、続けて練習することで、それぞれ1ptずつ加わるよ。レッスンやイベントでも貯まることがあるよ。</p><p>演奏技術を1上げるのに必要な経験値は、最初は4pt。技術40から5pt、60から8pt、80から14pt、90から20pt。余った分は持ち越せるよ。</p><p>個人練習を始めるときに体力が12〜29だと、まれに調子を崩して演奏技術が1下がるよ。体力が12未満だと保健室で休むよ。</p><b>打楽器の本専攻</b><p>スネア専攻もマリンバ専攻も両方の楽器を演奏するよ。個人練習で楽器を選ぼう。両方を練習しておくと、次の実技試験や進級演奏会で＋2点。副ピは別に準備してね。</p><b>２　予定表で試験の準備</b><p>音高１年は３週間前から試験などをお知らせ。ベルを押すと予定表が開くよ。実技は技術・表現力・音楽性・メンタルと体力が大切。副科は４回で仕上がるよ。先生たちから拍手が起こるのは、音高の実技試験で80点以上、大学の学内選抜で95点以上のときだけだよ。</p><b>３　誘いの返事は自分で決める</b><p>演奏の準備が間に合わないときは早めの辞退も大切。師匠の推薦のほか、公開審査から仕事をつかむ道もあるよ。</p><b>４　15歳の春から、その先へ</b><p>音高１年は１か月４週。２年から大学卒業までは季節ごと、卒業後は１年ずつ進むよ。全80ターン。途中で閉じても同じブラウザで再開できるよ。セーブ管理から記録を１つずつ削除できるよ。</p><small>人物と出来事はフィクション。音は画面上部で切り替えられます。</small></div>')}
 function album(){let got=read('ends',[]);popup('思い出帳　'+got.length+' / 8',endings.map(([t,h],i)=>'<div class="log"><b>'+(got.includes(i)?'★ ':'◇ ')+t+'</b><br>'+h+(got.includes(i)?'<p>'+endings[i][2]+'</p>':'')+'</div>').join(''))}
 function menu(){popup('メニュー','<div class="col">'+(s?btn('性別・見た目','editLook()')+btn('セーブ管理・書き出し','slots(false)'):'')+btn('思い出帳','album()')+btn('遊び方','guide()')+btn('タイトルへ','home()')+'<small>３つの記録はこの端末のブラウザに保存。別端末では書き出した記録を読み込めます。</small></div>')}
 function start(){let free=[0,1,2].find(i=>!read(i,null));if(free===undefined)slots(true);else make(free)}
@@ -309,11 +309,12 @@ function examData(i){
   hint+='本専攻の'+s.major+'と課題の'+otherDrum(s.major)+'をそれぞれ個人練習すると＋2点。'
  }
  return {title,goal,score,unit,hint,pairBonus}}
-const applauseScore=90;
+// Summer and winter belong to the high school. The campus selection is after matriculation.
+const applauseScore={15:80,39:80,63:95};
 const fatigueLimit=30,slumpChance=0.15;
 function examReaction(i,score){
- if(i===15||i===39||i===63){
-  if(score>=applauseScore)return '最後の一音が消えた。審査の先生が一人、鉛筆を置いて手を叩いた。やがて、ほかの先生からも拍手が起きた。';
+ if(Object.hasOwn(applauseScore,i)){
+  if(score>=applauseScore[i])return '最後の一音が消えた。審査の先生が一人、鉛筆を置いて手を叩いた。やがて、ほかの先生からも拍手が起きた。';
   if(i===15)return '「はい、結構です」。一礼して試験室を出る。扉が閉まる直前まで、鉛筆の走る音が聞こえた。';
   if(i===39)return '最後の音を伸ばし切って、一礼した。先生たちは黙って採点用紙に書き込んでいる。';
   return '審査員が小さくうなずく。「次の方、どうぞ」。廊下に出て、ようやく肩の力が抜けた。'
